@@ -1,0 +1,459 @@
+
+/* =================================
+   CHANDARIA INDUSTRIES
+   RED GLASS CORPORATE DESIGN
+================================= */
+
+:root {
+    --red: #d71920;
+    --dark-red: #970f18;
+    --background: #100b0c;
+    --white: #ffffff;
+    --glass: rgba(255, 255, 255, 0.09);
+    --border: rgba(255, 255, 255, 0.20);
+}
+
+/* RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--white);
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+}
+
+/* HEADER */
+
+.site-header {
+    position: absolute;
+    top: 28px;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 0 4%;
+}
+
+/* GLASS NAVBAR */
+
+.navbar {
+    min-height: 86px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 28px;
+
+    background: rgba(35, 17, 20, 0.72);
+
+    border: 1px solid var(--border);
+    border-radius: 22px;
+
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+
+    box-shadow:
+        0 12px 40px rgba(0, 0, 0, 0.25),
+        inset 0 1px 1px rgba(255, 255, 255, 0.12);
+}
+
+/* BRAND */
+
+.brand {
+    display: flex;
+    flex-direction: column;
+    min-width: 190px;
+    line-height: 1;
+}
+
+.brand-name {
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.brand-subtitle {
+    font-size: 11px;
+    letter-spacing: 6px;
+    margin-top: 7px;
+    color: #dddddd;
+}
+
+.nav-divider {
+    height: 42px;
+    width: 2px;
+    background: var(--red);
+    margin: 0 24px;
+}
+
+/* NAVIGATION LINKS */
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    flex: 1;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 13px 14px;
+
+    border: none;
+    border-radius: 12px;
+    background: transparent;
+
+    color: #eeeeee;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: var(--red);
+    color: var(--white);
+}
+
+.nav-link svg {
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    transition: transform 0.25s ease;
+}
+
+.nav-item {
+    position: relative;
+}
+
+.nav-item.open .dropdown-toggle svg {
+    transform: rotate(180deg);
+}
+
+/* DROPDOWN MENU */
+
+.dropdown-menu {
+    position: absolute;
+    top: calc(100% + 15px);
+    left: 0;
+
+    min-width: 220px;
+    padding: 10px;
+
+    background: rgba(30, 16, 18, 0.96);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+
+    transition: 0.25s ease;
+}
+
+.nav-item.open .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: 12px;
+    border-radius: 8px;
+
+    color: #eeeeee;
+    font-size: 14px;
+
+    transition: 0.2s ease;
+}
+
+.dropdown-menu a:hover {
+    background: rgba(215, 25, 32, 0.25);
+    color: #ffffff;
+}
+
+/* MOBILE MENU BUTTON */
+
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+
+    width: 44px;
+    height: 44px;
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.08);
+
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    width: 20px;
+    height: 2px;
+    margin: 0 auto;
+    background: white;
+    transition: 0.25s ease;
+}
+
+.menu-toggle.active span:first-child {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle.active span:last-child {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+
+    padding: 170px 7% 90px;
+
+    background:
+        radial-gradient(
+            ellipse at 80% 45%,
+            rgba(160, 15, 25, 0.40),
+            transparent 55%
+        ),
+        linear-gradient(
+            120deg,
+            #100b0c,
+            #321014,
+            #12090b
+        );
+}
+
+.hero-content {
+    max-width: 700px;
+}
+
+.eyebrow {
+    color: #f08b90;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 6vw, 76px);
+    line-height: 1.08;
+    font-weight: 800;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    color: var(--red);
+    display: block;
+}
+
+.hero-description {
+    max-width: 550px;
+    color: #d0c5c6;
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 32px;
+}
+
+.hero-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+
+    padding: 17px 25px;
+
+    background: var(--red);
+    border: 1px solid var(--red);
+    border-radius: 10px;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    transition: 0.25s ease;
+}
+
+.hero-button:hover {
+    background: var(--dark-red);
+    transform: translateY(-3px);
+}
+
+.hero-button span {
+    font-size: 22px;
+}
+
+/* PLACEHOLDER SECTIONS */
+
+.placeholder-section {
+    min-height: 300px;
+    padding: 100px 7%;
+    border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.placeholder-section h2 {
+    font-size: 32px;
+}
+
+/* RESPONSIVE NAVIGATION */
+
+@media (max-width: 1100px) {
+
+    .navbar {
+        padding: 0 20px;
+    }
+
+    .brand {
+        min-width: 155px;
+    }
+
+    .brand-name {
+        font-size: 19px;
+    }
+
+    .nav-divider {
+        margin: 0 12px;
+    }
+
+    .nav-link {
+        padding: 12px 9px;
+        font-size: 12px;
+    }
+
+}
+
+@media (max-width: 850px) {
+
+    .site-header {
+        top: 15px;
+        padding: 0 4%;
+    }
+
+    .navbar {
+        min-height: 72px;
+    }
+
+    .nav-divider {
+        display: none;
+    }
+
+    .menu-toggle {
+        display: flex;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: calc(100% + 12px);
+        left: 0;
+        width: 100%;
+
+        flex-direction: column;
+        align-items: stretch;
+        gap: 5px;
+
+        padding: 15px;
+
+        background: rgba(24, 12, 14, 0.97);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+
+        backdrop-filter: blur(25px);
+        -webkit-backdrop-filter: blur(25px);
+    }
+
+    .nav-links.mobile-open {
+        display: flex;
+    }
+
+    .nav-link {
+        width: 100%;
+        justify-content: space-between;
+        font-size: 14px;
+        padding: 14px;
+    }
+
+    .dropdown-menu {
+        position: static;
+        display: none;
+        width: 100%;
+        margin-top: 5px;
+
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+
+        box-shadow: none;
+        background: rgba(255,255,255,0.04);
+    }
+
+    .nav-item.open .dropdown-menu {
+        display: block;
+    }
+
+    .hero {
+        padding-top: 180px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .brand-name {
+        font-size: 17px;
+    }
+
+    .brand-subtitle {
+        font-size: 9px;
+        letter-spacing: 5px;
+    }
+
+    .hero h1 {
+        font-size: 43px;
+    }
+
+    .hero-description {
+        font-size: 15px;
+    }
+
+}
