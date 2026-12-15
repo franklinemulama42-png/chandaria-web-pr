@@ -777,3 +777,52 @@ button {
         grid-template-columns: 1fr;
     }
 }
+
+
+<section class="products-section" id="products">
+    <div class="section-heading">
+        <span>OUR PORTFOLIO</span>
+        <h2>Our Brands</h2>
+        <p>Quality products for homes, businesses and everyday life.</p>
+    </div>
+
+    <div class="products-grid">
+
+        <a class="product-card" href="https://www.chandaria.com/">
+            <div class="product-image">
+                <img src="https://www.chandaria.com/images/brands/velvex.jpg"
+                     alt="Velvex products">
+            </div>
+            <h3>Velvex</h3>
+            <p>Premium tissue and hygiene products.</p>
+        </a>
+
+        <a class="product-card" href="https://www.chandaria.com/">
+            <div class="product-image">
+                <img src="https://www.chandaria.com/images/brands/nice-and-soft.jpg"
+                     alt="Nice and Soft products">
+            </div>
+            <h3>Nice &amp; Soft</h3>
+            <p>Softness, strength and quality.</p>
+        </a>
+
+        <a class="product-card" href="https://www.chandaria.com/">
+            <div class="product-image">
+                <img src="https://www.chandaria.com/images/brands/toilex.jpg"
+                     alt="Toilex products">
+            </div>
+            <h3>Toilex</h3>
+            <p>Everyday tissue essentials.</p>
+        </a>
+
+        <a class="product-card" href="https://www.chandaria.com/">
+            <div class="product-image">
+                <img src="https://www.chandaria.com/images/brands/rosy.jpg"
+                     alt="Rosy products">
+            </div>
+            <h3>Rosy</h3>
+            <p>Quality and value for everyday use.</p>
+        </a>
+
+    </div>
+</section>
