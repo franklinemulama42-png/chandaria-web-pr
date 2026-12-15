@@ -884,3 +884,27 @@ button {
         grid-template-columns: 1fr;
     }
 }
+
+
+/* BRAND LOGO DISPLAY FIX */
+
+.product-image {
+    width: 100%;
+    height: 220px;
+    background: #ffffff;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow: hidden;
+}
+
+.product-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 1;
+    visibility: visible;
+}
