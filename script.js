@@ -1,128 +1,25 @@
 
-// CHANDARIA INDUSTRIES
-// Navigation interactions
+const menuButton = document.querySelector(".menu-toggle");
+const navLinks = document.querySelector(".nav-links");
 
-const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
+if (menuButton && navLinks) {
+    menuButton.addEventListener("click", () => {
+        navLinks.classList.toggle("mobile-open");
+    });
+}
 
-const dropdownToggles = document.querySelectorAll(".dropdown-toggle");
-const navItems = document.querySelectorAll(".nav-item");
+// Smooth scrolling for navigation links
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener("click", function (event) {
+        const target = document.querySelector(this.getAttribute("href"));
 
-// MOBILE MENU
+        if (target) {
+            event.preventDefault();
+            target.scrollIntoView({
+                behavior: "smooth"
+            });
 
-menuToggle.addEventListener("click", () => {
-
-    const isOpen = navLinks.classList.toggle("mobile-open");
-
-    menuToggle.classList.toggle("active", isOpen);
-
-    menuToggle.setAttribute("aria-expanded", String(isOpen));
-
-    menuToggle.setAttribute(
-        "aria-label",
-        isOpen ? "Close navigation menu" : "Open navigation menu"
-    );
-
-});
-
-// DROPDOWN MENUS
-
-dropdownToggles.forEach((toggle) => {
-
-    toggle.addEventListener("click", () => {
-
-        const parent = toggle.closest(".nav-item");
-        const isOpen = parent.classList.contains("open");
-
-        navItems.forEach((item) => {
-            item.classList.remove("open");
-
-            const button = item.querySelector(".dropdown-toggle");
-
-            if (button) {
-                button.setAttribute("aria-expanded", "false");
-            }
-        });
-
-        if (!isOpen) {
-            parent.classList.add("open");
-            toggle.setAttribute("aria-expanded", "true");
+            navLinks?.classList.remove("mobile-open");
         }
-
     });
-
-});
-
-// CLOSE DROPDOWNS WHEN CLICKING OUTSIDE
-
-document.addEventListener("click", (event) => {
-
-    if (!event.target.closest(".nav-item")) {
-
-        navItems.forEach((item) => {
-
-            item.classList.remove("open");
-
-            const button = item.querySelector(".dropdown-toggle");
-
-            if (button) {
-                button.setAttribute("aria-expanded", "false");
-            }
-
-        });
-
-    }
-
-});
-
-// CLOSE MOBILE MENU AFTER NAVIGATION
-
-navLinks.querySelectorAll("a").forEach((link) => {
-
-    link.addEventListener("click", () => {
-
-        navLinks.classList.remove("mobile-open");
-        menuToggle.classList.remove("active");
-
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.setAttribute("aria-label", "Open navigation menu");
-
-        navItems.forEach((item) => {
-            item.classList.remove("open");
-
-            const button = item.querySelector(".dropdown-toggle");
-
-            if (button) {
-                button.setAttribute("aria-expanded", "false");
-            }
-        });
-
-    });
-
-});
-
-// CLOSE MENU WITH ESCAPE KEY
-
-document.addEventListener("keydown", (event) => {
-
-    if (event.key === "Escape") {
-
-        navItems.forEach((item) => {
-            item.classList.remove("open");
-
-            const button = item.querySelector(".dropdown-toggle");
-
-            if (button) {
-                button.setAttribute("aria-expanded", "false");
-            }
-        });
-
-        navLinks.classList.remove("mobile-open");
-        menuToggle.classList.remove("active");
-
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.setAttribute("aria-label", "Open navigation menu");
-
-    }
-
 });
