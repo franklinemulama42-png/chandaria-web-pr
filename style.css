@@ -1,19 +1,17 @@
 
-/* =================================
+/* =====================================
    CHANDARIA INDUSTRIES
    RED GLASS CORPORATE DESIGN
-================================= */
+===================================== */
 
 :root {
     --red: #d71920;
     --dark-red: #970f18;
     --background: #100b0c;
     --white: #ffffff;
-    --glass: rgba(255, 255, 255, 0.09);
-    --border: rgba(255, 255, 255, 0.20);
+    --glass: rgba(255,255,255,0.07);
+    --border: rgba(255,255,255,0.15);
 }
-
-/* RESET */
 
 * {
     margin: 0;
@@ -41,443 +39,94 @@ button {
     font: inherit;
 }
 
-/* HEADER */
-
-.site-header {
-    position: absolute;
-    top: 28px;
-    left: 0;
-    width: 100%;
-    z-index: 1000;
-    padding: 0 4%;
-}
-
-/* GLASS NAVBAR */
+/* NAVIGATION */
 
 .navbar {
-    min-height: 86px;
-    width: 100%;
+    position: sticky;
+    top: 12px;
+    z-index: 1000;
+    width: 92%;
+    min-height: 78px;
+    margin: 12px auto;
+    padding: 15px 25px;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 28px;
 
-    background: rgba(35, 17, 20, 0.72);
-
+    background: rgba(35,17,20,0.85);
     border: 1px solid var(--border);
-    border-radius: 22px;
+    border-radius: 18px;
 
     backdrop-filter: blur(22px);
     -webkit-backdrop-filter: blur(22px);
-
-    box-shadow:
-        0 12px 40px rgba(0, 0, 0, 0.25),
-        inset 0 1px 1px rgba(255, 255, 255, 0.12);
 }
 
-/* BRAND */
-
-.brand {
-    display: flex;
-    flex-direction: column;
-    min-width: 190px;
-    line-height: 1;
-}
-
-.brand-name {
-    font-size: 23px;
+.logo {
+    font-size: 21px;
     font-weight: 800;
     letter-spacing: 1px;
 }
 
-.brand-subtitle {
-    font-size: 11px;
-    letter-spacing: 6px;
-    margin-top: 7px;
-    color: #dddddd;
+.logo span {
+    color: var(--red);
 }
-
-.nav-divider {
-    height: 42px;
-    width: 2px;
-    background: var(--red);
-    margin: 0 24px;
-}
-
-/* NAVIGATION LINKS */
 
 .nav-links {
     display: flex;
     align-items: center;
-    justify-content: flex-end;
     gap: 8px;
-    flex: 1;
 }
 
-.nav-link {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    padding: 13px 14px;
-
-    border: none;
-    border-radius: 12px;
-    background: transparent;
-
-    color: #eeeeee;
-    font-size: 14px;
-    font-weight: 600;
-    white-space: nowrap;
-
-    cursor: pointer;
-    transition: 0.25s ease;
-}
-
-.nav-link:hover,
-.nav-link.active {
-    background: var(--red);
-    color: var(--white);
-}
-
-.nav-link svg {
-    width: 15px;
-    height: 15px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2;
-    transition: transform 0.25s ease;
-}
-
-.nav-item {
-    position: relative;
-}
-
-.nav-item.open .dropdown-toggle svg {
-    transform: rotate(180deg);
-}
-
-/* DROPDOWN MENU */
-
-.dropdown-menu {
-    position: absolute;
-    top: calc(100% + 15px);
-    left: 0;
-
-    min-width: 220px;
-    padding: 10px;
-
-    background: rgba(30, 16, 18, 0.96);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
-
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
-
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(10px);
-
-    transition: 0.25s ease;
-}
-
-.nav-item.open .dropdown-menu {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
-}
-
-.dropdown-menu a {
-    display: block;
+.nav-links a {
     padding: 12px;
-    border-radius: 8px;
-
     color: #eeeeee;
-    font-size: 14px;
-
-    transition: 0.2s ease;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 9px;
+    transition: 0.25s ease;
 }
 
-.dropdown-menu a:hover {
-    background: rgba(215, 25, 32, 0.25);
-    color: #ffffff;
+.nav-links a:hover {
+    background: var(--red);
 }
-
-/* MOBILE MENU BUTTON */
 
 .menu-toggle {
     display: none;
     flex-direction: column;
-    justify-content: center;
     gap: 6px;
-
-    width: 44px;
-    height: 44px;
-
+    width: 42px;
+    height: 42px;
+    justify-content: center;
     border: 1px solid var(--border);
-    border-radius: 10px;
-    background: rgba(255, 255, 255, 0.08);
-
+    border-radius: 9px;
+    background: transparent;
     cursor: pointer;
 }
 
 .menu-toggle span {
     width: 20px;
     height: 2px;
-    margin: 0 auto;
     background: white;
-    transition: 0.25s ease;
+    margin: 0 auto;
 }
 
-.menu-toggle.active span:first-child {
-    transform: translateY(8px) rotate(45deg);
-}
-
-.menu-toggle.active span:nth-child(2) {
-    opacity: 0;
-}
-
-.menu-toggle.active span:last-child {
-    transform: translateY(-8px) rotate(-45deg);
-}
-
-/* HERO SECTION */
+/* HERO */
 
 .hero {
-    min-height: 100vh;
+    min-height: 85vh;
     display: flex;
     align-items: center;
-
-    padding: 170px 7% 90px;
+    padding: 80px 8%;
+    position: relative;
 
     background:
         radial-gradient(
             ellipse at 80% 45%,
-            rgba(160, 15, 25, 0.40),
+            rgba(160,15,25,0.4),
             transparent 55%
         ),
-        linear-gradient(
-            120deg,
-            #100b0c,
-            #321014,
-            #12090b
-        );
-}
-
-.hero-content {
-    max-width: 700px;
-}
-
-.eyebrow {
-    color: #f08b90;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 4px;
-    margin-bottom: 25px;
-}
-
-.hero h1 {
-    font-size: clamp(42px, 6vw, 76px);
-    line-height: 1.08;
-    font-weight: 800;
-    margin-bottom: 25px;
-}
-
-.hero h1 span {
-    color: var(--red);
-    display: block;
-}
-
-.hero-description {
-    max-width: 550px;
-    color: #d0c5c6;
-    font-size: 17px;
-    line-height: 1.8;
-    margin-bottom: 32px;
-}
-
-.hero-button {
-    display: inline-flex;
-    align-items: center;
-    gap: 18px;
-
-    padding: 17px 25px;
-
-    background: var(--red);
-    border: 1px solid var(--red);
-    border-radius: 10px;
-
-    font-size: 15px;
-    font-weight: 700;
-
-    transition: 0.25s ease;
-}
-
-.hero-button:hover {
-    background: var(--dark-red);
-    transform: translateY(-3px);
-}
-
-.hero-button span {
-    font-size: 22px;
-}
-
-/* PLACEHOLDER SECTIONS */
-
-.placeholder-section {
-    min-height: 300px;
-    padding: 100px 7%;
-    border-top: 1px solid rgba(255,255,255,0.08);
-}
-
-.placeholder-section h2 {
-    font-size: 32px;
-}
-
-/* RESPONSIVE NAVIGATION */
-
-@media (max-width: 1100px) {
-
-    .navbar {
-        padding: 0 20px;
-    }
-
-    .brand {
-        min-width: 155px;
-    }
-
-    .brand-name {
-        font-size: 19px;
-    }
-
-    .nav-divider {
-        margin: 0 12px;
-    }
-
-    .nav-link {
-        padding: 12px 9px;
-        font-size: 12px;
-    }
-
-}
-
-@media (max-width: 850px) {
-
-    .site-header {
-        top: 15px;
-        padding: 0 4%;
-    }
-
-    .navbar {
-        min-height: 72px;
-    }
-
-    .nav-divider {
-        display: none;
-    }
-
-    .menu-toggle {
-        display: flex;
-    }
-
-    .nav-links {
-        display: none;
-        position: absolute;
-        top: calc(100% + 12px);
-        left: 0;
-        width: 100%;
-
-        flex-direction: column;
-        align-items: stretch;
-        gap: 5px;
-
-        padding: 15px;
-
-        background: rgba(24, 12, 14, 0.97);
-        border: 1px solid var(--border);
-        border-radius: 16px;
-
-        backdrop-filter: blur(25px);
-        -webkit-backdrop-filter: blur(25px);
-    }
-
-    .nav-links.mobile-open {
-        display: flex;
-    }
-
-    .nav-link {
-        width: 100%;
-        justify-content: space-between;
-        font-size: 14px;
-        padding: 14px;
-    }
-
-    .dropdown-menu {
-        position: static;
-        display: none;
-        width: 100%;
-        margin-top: 5px;
-
-        opacity: 1;
-        visibility: visible;
-        transform: none;
-
-        box-shadow: none;
-        background: rgba(255,255,255,0.04);
-    }
-
-    .nav-item.open .dropdown-menu {
-        display: block;
-    }
-
-    .hero {
-        padding-top: 180px;
-    }
-
-}
-
-@media (max-width: 480px) {
-
-    .brand-name {
-        font-size: 17px;
-    }
-
-    .brand-subtitle {
-        font-size: 9px;
-        letter-spacing: 5px;
-    }
-
-    .hero h1 {
-        font-size: 43px;
-    }
-
-    .hero-description {
-        font-size: 15px;
-    }
-
-}
-
-
-/* HOMEPAGE HERO */
-
-.hero {
-    min-height: 90vh;
-    position: relative;
-    display: flex;
-    align-items: center;
-    padding: 80px 8%;
-    overflow: hidden;
-
-    background:
-    linear-gradient(90deg,
-    rgba(12,12,12,0.96),
-    rgba(12,12,12,0.65),
-    rgba(12,12,12,0.25)),
-    url("images/factory.jpg");
-
-    background-size: cover;
-    background-position: center;
+        linear-gradient(120deg,#100b0c,#321014,#12090b);
 }
 
 .hero-content {
@@ -487,91 +136,72 @@ button {
 }
 
 .eyebrow {
-    color: #e63946;
-    letter-spacing: 4px;
+    color: #f08b90;
     font-size: 12px;
     font-weight: 700;
+    letter-spacing: 4px;
     margin-bottom: 25px;
 }
 
 .hero h1 {
-    font-size: clamp(42px, 6vw, 78px);
+    font-size: clamp(42px,6vw,76px);
     line-height: 1.08;
-    color: white;
     margin-bottom: 25px;
 }
 
 .hero h1 span {
-    color: #e63946;
+    color: var(--red);
 }
 
 .hero-description {
+    max-width: 550px;
     color: #cccccc;
     font-size: 17px;
     line-height: 1.8;
-    max-width: 550px;
-    margin-bottom: 35px;
+    margin-bottom: 32px;
 }
 
 .hero-buttons {
     display: flex;
     flex-wrap: wrap;
-    gap: 18px;
+    gap: 16px;
 }
 
 .btn-primary,
 .btn-outline {
-    text-decoration: none;
-    padding: 15px 25px;
-    border-radius: 6px;
-    font-weight: 600;
-    transition: 0.3s;
+    padding: 15px 24px;
+    border-radius: 8px;
+    font-weight: 700;
+    transition: 0.3s ease;
 }
 
 .btn-primary {
-    background: #d92332;
-    color: white;
+    background: var(--red);
+    border: 1px solid var(--red);
 }
 
 .btn-primary:hover {
-    background: #a91624;
+    background: var(--dark-red);
     transform: translateY(-3px);
 }
 
 .btn-outline {
-    border: 1px solid rgba(255,255,255,0.5);
-    color: white;
+    border: 1px solid var(--border);
 }
 
 .btn-outline:hover {
-    background: rgba(255,255,255,0.1);
+    background: var(--glass);
 }
 
-@media(max-width: 768px) {
-    .hero {
-        padding: 70px 6%;
-    }
-
-    .hero h1 {
-        font-size: 43px;
-    }
-
-    .hero-buttons {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-}
-
-
-/* ABOUT SECTION */
+/* ABOUT */
 
 .about-section {
     display: grid;
     grid-template-columns: 1fr 0.8fr;
-    gap: 70px;
     align-items: center;
-    padding: 110px 8%;
-    background: #111111;
+    gap: 60px;
+    padding: 100px 8%;
+    background: #141011;
 }
 
 .about-content {
@@ -579,57 +209,55 @@ button {
 }
 
 .section-label {
-    color: #e63946;
-    letter-spacing: 4px;
+    color: var(--red);
     font-size: 12px;
     font-weight: 700;
+    letter-spacing: 4px;
     margin-bottom: 22px;
 }
 
 .about-content h2 {
-    color: white;
-    font-size: clamp(32px, 4vw, 48px);
+    font-size: clamp(32px,4vw,48px);
     line-height: 1.2;
     margin-bottom: 25px;
 }
 
 .about-content h2 span {
-    color: #e63946;
+    color: var(--red);
 }
 
 .about-content p {
-    color: #bdbdbd;
+    color: #bbbbbb;
     line-height: 1.9;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
 }
 
 .about-btn {
     display: inline-block;
     margin-top: 15px;
     padding: 14px 24px;
-    background: #d92332;
-    color: white;
-    text-decoration: none;
-    border-radius: 5px;
+    background: var(--red);
+    border-radius: 7px;
     transition: 0.3s;
 }
 
 .about-btn:hover {
-    background: #a91624;
+    background: var(--dark-red);
     transform: translateY(-3px);
 }
 
 .about-panel {
-    min-height: 350px;
+    min-height: 330px;
     display: flex;
     align-items: flex-end;
     padding: 35px;
-    border: 1px solid rgba(230,57,70,0.35);
+    border: 1px solid rgba(215,25,32,0.4);
     border-radius: 18px;
-    background:
-        linear-gradient(145deg,
-        rgba(230,57,70,0.18),
-        rgba(255,255,255,0.025));
+    background: linear-gradient(
+        145deg,
+        rgba(215,25,32,0.2),
+        rgba(255,255,255,0.025)
+    );
     backdrop-filter: blur(15px);
 }
 
@@ -637,262 +265,104 @@ button {
     display: block;
     width: 55px;
     height: 4px;
-    background: #e63946;
+    background: var(--red);
     margin-bottom: 20px;
 }
 
 .panel-content h3 {
-    color: white;
     font-size: 28px;
     margin-bottom: 12px;
 }
 
 .panel-content p {
-    color: #bdbdbd;
+    color: #bbbbbb;
     line-height: 1.7;
 }
 
-@media(max-width: 768px) {
-    .about-section {
-        grid-template-columns: 1fr;
-        padding: 75px 6%;
-        gap: 40px;
-    }
-
-    .about-panel {
-        min-height: 260px;
-    }
-}
-
-
-/* PRODUCTS SHOWCASE */
+/* PRODUCTS AND BRANDS */
 
 .products-section {
-    padding: 110px 8%;
-    background: #171717;
+    padding: 100px 8%;
+    background: #171315;
 }
 
 .products-heading {
     max-width: 650px;
-    margin-bottom: 55px;
+    margin-bottom: 50px;
 }
 
 .products-heading h2 {
-    color: #ffffff;
-    font-size: clamp(35px, 4vw, 52px);
+    font-size: clamp(35px,4vw,52px);
     line-height: 1.2;
     margin-bottom: 20px;
 }
 
 .products-heading h2 span {
-    color: #e63946;
+    color: var(--red);
 }
 
-.products-heading > p:last-child {
+.products-heading p {
     color: #aaaaaa;
     line-height: 1.8;
 }
 
 .products-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4,1fr);
     gap: 22px;
 }
 
 .product-card {
     position: relative;
     min-height: 245px;
-    padding: 30px 25px;
-    border: 1px solid rgba(255,255,255,0.09);
-    border-radius: 12px;
-    background: linear-gradient(
-        145deg,
-        rgba(255,255,255,0.06),
-        rgba(255,255,255,0.015)
-    );
+    padding: 25px;
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 14px;
     backdrop-filter: blur(15px);
-    transition: 0.35s ease;
+    transition: 0.3s ease;
     overflow: hidden;
 }
 
-.product-card::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 0;
-    height: 3px;
-    background: #e63946;
-    transition: 0.35s ease;
-}
-
 .product-card:hover {
-    transform: translateY(-8px);
-    border-color: rgba(230,57,70,0.5);
+    transform: translateY(-7px);
+    border-color: var(--red);
     box-shadow: 0 15px 35px rgba(0,0,0,0.3);
 }
 
-.product-card:hover::before {
-    width: 100%;
-}
-
 .product-number {
-    color: #e63946;
+    color: var(--red);
     font-size: 13px;
     letter-spacing: 2px;
 }
 
 .product-card h3 {
-    color: #ffffff;
-    font-size: 20px;
-    margin: 30px 0 15px;
+    color: white;
+    font-size: 19px;
+    margin: 25px 0 15px;
 }
 
 .product-card p {
     color: #aaaaaa;
     font-size: 14px;
     line-height: 1.7;
-    margin-bottom: 25px;
+    margin-bottom: 20px;
 }
 
 .product-link {
-    color: #e63946;
+    color: #f05b63;
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 1px;
 }
 
-@media(max-width: 1000px) {
-    .products-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media(max-width: 550px) {
-    .products-section {
-        padding: 75px 6%;
-    }
-
-    .products-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-
-<section class="products-section" id="products">
-    <div class="section-heading">
-        <span>OUR PORTFOLIO</span>
-        <h2>Our Brands</h2>
-        <p>Quality products for homes, businesses and everyday life.</p>
-    </div>
-
-    <div class="products-grid">
-
-        <a class="product-card" href="https://www.chandaria.com/">
-            <div class="product-image">
-                <img src="https://www.chandaria.com/images/brands/velvex.jpg"
-                     alt="Velvex products">
-            </div>
-            <h3>Velvex</h3>
-            <p>Premium tissue and hygiene products.</p>
-        </a>
-
-        <a class="product-card" href="https://www.chandaria.com/">
-            <div class="product-image">
-                <img src="https://www.chandaria.com/images/brands/nice-and-soft.jpg"
-                     alt="Nice and Soft products">
-            </div>
-            <h3>Nice &amp; Soft</h3>
-            <p>Softness, strength and quality.</p>
-        </a>
-
-        <a class="product-card" href="https://www.chandaria.com/">
-            <div class="product-image">
-                <img src="https://www.chandaria.com/images/brands/toilex.jpg"
-                     alt="Toilex products">
-            </div>
-            <h3>Toilex</h3>
-            <p>Everyday tissue essentials.</p>
-        </a>
-
-        <a class="product-card" href="https://www.chandaria.com/">
-            <div class="product-image">
-                <img src="https://www.chandaria.com/images/brands/rosy.jpg"
-                     alt="Rosy products">
-            </div>
-            <h3>Rosy</h3>
-            <p>Quality and value for everyday use.</p>
-        </a>
-
-    </div>
-</section>
-
-
-.products-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 25px;
-    margin-top: 40px;
-}
-
-.product-card {
-    text-decoration: none;
-    color: inherit;
-    background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(255,255,255,0.12);
-    border-radius: 16px;
-    padding: 18px;
-    transition: 0.3s ease;
-}
-
-.product-card:hover {
-    transform: translateY(-7px);
-    border-color: #e32636;
-}
-
-.product-image {
-    height: 210px;
-    background: #fff;
-    border-radius: 12px;
-    overflow: hidden;
-}
-
-.product-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-}
-
-.product-card h3 {
-    margin-top: 18px;
-    color: #fff;
-}
-
-.product-card p {
-    color: #bbb;
-    font-size: 14px;
-}
-
-@media (max-width: 800px) {
-    .products-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 500px) {
-    .products-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-
-/* BRAND LOGO DISPLAY FIX */
+/* BRAND IMAGES */
 
 .product-image {
     width: 100%;
-    height: 220px;
+    height: 190px;
     background: #ffffff;
-    border-radius: 14px;
+    border-radius: 12px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -907,4 +377,109 @@ button {
     object-fit: contain;
     opacity: 1;
     visibility: visible;
+}
+
+#brands .product-card {
+    min-height: 280px;
+}
+
+#brands .product-card h3 {
+    text-align: center;
+    margin-top: 18px;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 35px 8%;
+    background: #090707;
+    border-top: 1px solid var(--border);
+    color: #aaaaaa;
+    text-align: center;
+    line-height: 2;
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 1000px) {
+    .products-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .nav-links {
+        gap: 2px;
+    }
+
+    .nav-links a {
+        padding: 10px 7px;
+        font-size: 12px;
+    }
+}
+
+@media(max-width: 850px) {
+    .menu-toggle {
+        display: flex;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 0;
+        width: 100%;
+        padding: 15px;
+        flex-direction: column;
+        align-items: stretch;
+        background: rgba(25,12,14,0.98);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        backdrop-filter: blur(20px);
+    }
+
+    .nav-links.mobile-open {
+        display: flex;
+    }
+
+    .nav-links a {
+        padding: 14px;
+        font-size: 14px;
+    }
+
+    .about-section {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 550px) {
+    .products-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .products-section,
+    .about-section {
+        padding: 70px 6%;
+    }
+
+    .hero {
+        padding: 70px 6%;
+    }
+
+    .hero h1 {
+        font-size: 43px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .navbar {
+        width: 94%;
+        padding: 12px 16px;
+    }
+
+    .logo {
+        font-size: 16px;
+    }
 }
